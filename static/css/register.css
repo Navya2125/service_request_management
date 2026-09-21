@@ -1,0 +1,264 @@
+/* ================================
+   Registration Page
+   ================================ */
+
+.register-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.35), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.30), transparent 35%),
+        linear-gradient(135deg, #111827, #1e1b4b, #312e81);
+
+    font-family: "Segoe UI", Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   Registration Card
+   ================================ */
+
+.register-card {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 40px;
+
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 24px;
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.30),
+        0 8px 20px rgba(0, 0, 0, 0.15);
+
+    box-sizing: border-box;
+}
+
+
+/* ================================
+   Heading
+   ================================ */
+
+.register-card h1 {
+    margin: 0 0 8px;
+
+    text-align: center;
+
+    font-size: 32px;
+    font-weight: 700;
+
+    color: #1e1b4b;
+}
+
+.register-card h1::after {
+    content: "";
+    display: block;
+
+    width: 55px;
+    height: 4px;
+
+    margin: 12px auto 28px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(90deg, #6366f1, #ec4899);
+}
+
+
+/* ================================
+   Registration Form
+   ================================ */
+
+.register-form {
+    width: 100%;
+}
+
+
+/* ================================
+   Form Groups
+   ================================ */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+/* ================================
+   Input Fields
+   ================================ */
+
+.form-group input {
+    width: 100%;
+
+    padding: 13px 15px;
+
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+
+    background-color: #f9fafb;
+
+    font-size: 15px;
+    color: #111827;
+
+    outline: none;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.25s ease,
+        box-shadow 0.25s ease,
+        background-color 0.25s ease;
+}
+
+
+/* Input focus effect */
+
+.form-group input:focus {
+    background-color: #ffffff;
+
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+
+/* Placeholder */
+
+.form-group input::placeholder {
+    color: #9ca3af;
+}
+
+
+/* ================================
+   Register Button
+   ================================ */
+
+.btn-primary {
+    width: 100%;
+
+    margin-top: 8px;
+
+    padding: 14px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #6366f1,
+        #8b5cf6,
+        #ec4899
+    );
+
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(99, 102, 241, 0.30);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* Button hover */
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(99, 102, 241, 0.40);
+}
+
+
+/* Button click */
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+
+/* ================================
+   Error Messages
+   ================================ */
+
+.register-card p:not(.sign-in-link) {
+    color: #dc2626;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    margin-top: 15px;
+}
+
+
+/* ================================
+   Sign In Link
+   ================================ */
+
+.sign-in-link {
+    margin-top: 24px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    color: #6b7280;
+}
+
+.sign-in-link a {
+    color: #6366f1;
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.sign-in-link a:hover {
+    color: #ec4899;
+
+    text-decoration: underline;
+}
+
+
+/* ================================
+   Mobile Responsive Design
+   ================================ */
+
+@media (max-width: 520px) {
+
+    .register-page {
+        padding: 20px 15px;
+    }
+
+    .register-card {
+        padding: 28px 22px;
+        border-radius: 18px;
+    }
+
+    .register-card h1 {
+        font-size: 28px;
+    }
+}
