@@ -1,72 +1,320 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Registration Page</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/register.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | Service Request Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/register.css') }}">
 </head>
 
-<body>
+<body class="register-page">
 
-    <div class="register-page">
+    <!-- Decorative background -->
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+    <div class="background-shape shape-three"></div>
 
-        <div class="register-card" id="register-card">
 
-            <h1>Register</h1>
+    <main class="register-container">
 
-            <form class="register-form" id="register-form" method="POST" action="/register">
+        <!-- =========================
+             LEFT BRANDING SECTION
+        ========================== -->
 
-                <div class="form-group">
-                    <label for="name">Full Name:</label>
-                    <input type="text" id="name" name="name"  placeholder="Enter your full name" required>
+        <section class="brand-panel">
+
+            <div class="brand-logo">
+                ⚙
+            </div>
+
+            <h2>Service Request Management System</h2>
+
+            <div class="tagline">
+                ✦ Simpler Support, Smarter Solutions
+            </div>
+
+            <h1>
+                Service Request
+                <span>Management</span>
+                System
+            </h1>
+
+            <p class="brand-description">
+                Raise, track, and manage your service requests quickly and easily.
+                We're here to keep things running smoothly.
+            </p>
+
+
+            <div class="features">
+
+                <div class="feature-item">
+
+                    <div class="feature-icon quick">
+                        ⚡
+                    </div>
+
+                    <div>
+                        <h3>Quick Requests</h3>
+                        <p>Raise issues in seconds</p>
+                    </div>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="email">Email Address:</label>
-                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon track">
+                        ✓
+                    </div>
+
+                    <div>
+                        <h3>Track Progress</h3>
+                        <p>Stay updated with your requests</p>
+                    </div>
+
                 </div>
 
-                <div class="form-group">
-                    <label for="phone_number">Phone Number:</label>
-                    <input type="text" id="phone_number" name="phone_number" placeholder="Phn no" required>
+
+                <div class="feature-item">
+
+                    <div class="feature-icon support">
+                        ♧
+                    </div>
+
+                    <div>
+                        <h3>Reliable Support</h3>
+                        <p>Get help when you need it</p>
+                    </div>
+
                 </div>
 
+            </div>
+
+
+            <!-- Floating decorative elements -->
+
+            <div class="floating-card floating-check">
+                ✓
+            </div>
+
+            <div class="floating-card floating-tool">
+                🔧
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================
+             REGISTER CARD
+        ========================== -->
+
+        <section class="register-card" id="register-card">
+
+            <div class="register-icon">
+                ⚙
+            </div>
+
+            <h2>Customer Registration</h2>
+
+            <p class="register-subtitle">
+                Create your account to request services
+            </p>
+
+
+            <!-- Flash Messages -->
+
+            {% with messages = get_flashed_messages() %}
+
+                {% if messages %}
+
+                    <div class="flash-messages">
+
+                        {% for message in messages %}
+
+                            <p>{{ message }}</p>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endif %}
+
+            {% endwith %}
+
+
+
+            <!-- Registration Form -->
+
+            <form
+                method="POST"
+                action="{{ url_for('auth.register') }}"
+                class="register-form"
+                id="register-form"
+            >
+
+
+                <!-- Full Name -->
+
                 <div class="form-group">
-                    <label for="password">Password:</label>
-                    <input type="password" id="password" name="password" placeholder="New password" required>
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        value="{{ request.form.get('name', '') }}"
+                    >
+
+                    {% if errors and errors.get('name') %}
+
+                        <p class="error-message">
+                            {{ errors['name'] }}
+                        </p>
+
+                    {% endif %}
+
                 </div>
 
-                <button type="submit" class="btn-primary" id="create-account-btn">
+
+
+                <!-- Email -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        value="{{ request.form.get('email', '') }}"
+                    >
+
+                    {% if errors and errors.get('email') %}
+
+                        <p class="error-message">
+                            {{ errors['email'] }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- Phone -->
+
+                <div class="form-group">
+
+                    <label for="phone_number">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone_number"
+                        name="phone_number"
+                        placeholder="Enter your phone number"
+                        value="{{ request.form.get('phone_number', '') }}"
+                    >
+
+                    {% if errors and errors.get('phone_number') %}
+
+                        <p class="error-message">
+                            {{ errors['phone_number'] }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                    >
+
+                    {% if errors and errors.get('password') %}
+
+                        <p class="error-message">
+                            {{ errors['password'] }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <!-- Register Button -->
+
+                <button
+                    type="submit"
+                    class="btn-primary"
+                    id="create-account-btn"
+                >
                     Register
+                    <span>→</span>
                 </button>
 
             </form>
-            
-            {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    <div>
-                        {% for message in messages %}
-                            <p>{{ message }}</p>
-                        {% endfor %}
-                    </div>
-                {% endif %}
-            {% endwith %}
 
-            {% if errors %}
-                <div>
-                    {% for field, message in errors.items() %}
-                        <p>{{ message }}</p>
-                    {% endfor %}
-                </div>
-            {% endif %}
 
-            <p class="sign-in-link" id="sign-in-link">
+
+            <!-- Divider -->
+
+            <div class="divider">
+
+                <span></span>
+
+                <p>OR</p>
+
+                <span></span>
+
+            </div>
+
+
+
+            <!-- Login -->
+
+            <p class="account-text">
                 Already have an account?
-                <a href="/login">Login</a>
             </p>
 
-        </div>
+            <a
+                href="{{ url_for('auth.login') }}"
+                class="sign-in-link"
+                id="sign-in-link"
+            >
+                Sign In
+            </a>
 
-    </div>
+        </section>
+
+    </main>
 
 </body>
 </html>

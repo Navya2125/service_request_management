@@ -1,20 +1,328 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Login Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Service Request Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login.css') }}">
 </head>
 
-<body>
+<body class="login-page">
 
-    <h1>Login Page</h1>
+    <!-- Decorative background -->
+    <div class="bg-orb orb-one"></div>
+    <div class="bg-orb orb-two"></div>
+    <div class="bg-orb orb-three"></div>
 
-    {% with messages = get_flashed_messages() %}
-        {% if messages %}
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endif %}
-    {% endwith %}
+
+    <!-- Main Container -->
+    <main class="login-container">
+
+        <!-- =========================
+             LEFT SIDE
+        ========================== -->
+
+        <section class="hero-section">
+
+            <div class="brand">
+                <div class="brand-icon">
+                    ⚙
+                </div>
+
+                <span>
+                    Service Request Management System
+                </span>
+            </div>
+
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    ✦ Simpler Support, Smarter Solutions
+                </div>
+
+                <h1>
+                    Service Request
+                    <span>Management</span>
+                    System
+                </h1>
+
+                <p class="hero-description">
+                    Raise, track, and manage your service requests
+                    quickly and easily. We're here to keep things
+                    running smoothly.
+                </p>
+
+
+                <!-- Feature 1 -->
+                <div class="feature-item">
+
+                    <div class="feature-icon purple">
+                        ⚡
+                    </div>
+
+                    <div>
+                        <h3>Quick Requests</h3>
+                        <p>Raise issues in seconds</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 2 -->
+                <div class="feature-item">
+
+                    <div class="feature-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+                        <h3>Track Progress</h3>
+                        <p>Stay updated with your requests</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Feature 3 -->
+                <div class="feature-item">
+
+                    <div class="feature-icon blue">
+                        ♡
+                    </div>
+
+                    <div>
+                        <h3>Reliable Support</h3>
+                        <p>Get the help you need</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Small illustration area -->
+            <div class="illustration-area">
+
+                <div class="illustration-card card-one">
+                    ✓
+                </div>
+
+                <div class="illustration-card card-two">
+                    🔧
+                </div>
+
+                <div class="illustration-main">
+                    💻
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             RIGHT SIDE LOGIN
+        ========================== -->
+
+        <section class="login-section">
+
+            <div class="login-card" id="login-card">
+
+                <!-- Small icon -->
+                <div class="login-icon">
+                    ⚙
+                </div>
+
+
+                <h2>Welcome Back</h2>
+
+                <p class="login-subtitle">
+                    Sign in to access your service requests
+                </p>
+
+
+                <!-- Flash messages -->
+                {% with messages = get_flashed_messages() %}
+
+                    {% if messages %}
+
+                        {% for message in messages %}
+
+                            <div class="flash-message">
+                                {{ message }}
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+
+
+                <!-- Login Form -->
+                <form method="POST"
+                      action="{{ url_for('auth.login') }}"
+                      class="login-form"
+                      id="login-form">
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                ✉
+                            </span>
+
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="Enter your email address"
+                                value="{{ request.form.get('email', '') }}"
+                                required
+                            >
+
+                        </div>
+
+
+                        {% if errors and errors.get('email') %}
+
+                            <p class="error-message">
+                                {{ errors['email'] }}
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="password">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <span class="input-icon">
+                                🔒
+                            </span>
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                            >
+
+                        </div>
+
+
+                        {% if errors and errors.get('password') %}
+
+                            <p class="error-message">
+                                {{ errors['password'] }}
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- Sign In -->
+                    <button
+                        type="submit"
+                        class="btn-primary login-btn"
+                        id="sign-in-btn">
+
+                        <span>Sign In</span>
+
+                        <span class="button-arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Divider -->
+                <div class="divider">
+                    <span></span>
+                    <p>OR</p>
+                    <span></span>
+                </div>
+
+
+                <p class="account-text">
+                    Don't have an account?
+                </p>
+
+
+                <a
+                    href="{{ url_for('auth.register') }}"
+                    class="register-link"
+                    id="register-link">
+
+                    <span>＋</span>
+                    Create Account
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Bottom decorative wave -->
+    <div class="bottom-wave"></div>
+
+
+    <script>
+
+        /* Subtle mouse-follow effect */
+
+        const card = document.getElementById("login-card");
+
+        document.addEventListener("mousemove", function(event) {
+
+            const x = event.clientX;
+            const y = event.clientY;
+
+            card.style.setProperty("--mouse-x", x + "px");
+            card.style.setProperty("--mouse-y", y + "px");
+
+        });
+
+
+        /* Button click effect */
+
+        const button = document.getElementById("sign-in-btn");
+
+        button.addEventListener("mousedown", function() {
+            button.classList.add("button-pressed");
+        });
+
+        button.addEventListener("mouseup", function() {
+            button.classList.remove("button-pressed");
+        });
+
+    </script>
 
 </body>
+
 </html>

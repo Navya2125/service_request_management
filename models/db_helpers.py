@@ -1,4 +1,4 @@
-from sqlalchemy import text
+from sqlalchemy import text     #(a SQLAlchemy function used to treat a string as a SQL statement.)
 
 from models import db
 def execute_query(query, params=None):

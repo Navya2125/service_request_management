@@ -1,7 +1,9 @@
-from flask import Blueprint, render_template, request, redirect, url_for,flash
+from flask import Blueprint, render_template, request, redirect, url_for,flash,session
 
 from models.db_helpers import fetch_records, insert_record
 from models.user_model import validate_registration_form
+from models.auth_model import validate_login_form, authenticate_user
+
 
 
 auth = Blueprint("auth", __name__)
@@ -64,7 +66,44 @@ def register():
         errors=errors
     )
 
-
-@auth.route("/login", methods=["GET"])
+@auth.route("/login", methods=["GET", "POST"])
 def login():
-    return render_template("login.html")
+    errors = {}
+
+    if request.method == "POST":
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+
+        errors = validate_login_form({
+            "email": email,
+            "password": password
+        })
+
+        if errors:
+            return render_template("login.html", errors=errors), 400
+
+        user = authenticate_user(email, password)
+
+        if not user:
+            return "Invalid email or password.", 401
+
+        session["user_id"] = user["id"]
+        session["name"] = user["name"]
+        session["email"] = user["email"]
+        session["role"]= user["role"]
+
+        if user["role"] == "service_coordinator":
+            return redirect(url_for("dashboard.service_coordinator_dashboard"))
+
+        if user["role"] == "customer":
+            return redirect(url_for("dashboard.customer_dashboard"))
+
+        return "Unauthorized role.", 403
+    return render_template("login.html", errors=errors)
+
+
+@auth.route("/logout", methods=["GET"])
+def logout():
+    session.clear()
+    flash("Logged out successfully.", "success")
+    return redirect(url_for("auth.login"))
